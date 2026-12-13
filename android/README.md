@@ -1,7 +1,26 @@
 # Android-версия (Kivy + Buildozer)
 
 Собирается **только на Linux** (Windows не поддерживается для `buildozer`).
-Варианты: WSL2 (Ubuntu), Docker или GitHub Actions.
+Локально на этой машине только Android SDK + JDK 21.0.8 (без Linux) —
+поэтому APK собирается в облаке через GitHub Actions (см. ниже).
+
+## Сборка через GitHub Actions (рекомендуется)
+
+Workflow уже лежит в `.github/workflows/android.yml` в корне репозитория,
+проект инициализирован (`git init`, коммит `83c4d50`).
+
+1. Создайте пустой репозиторий на GitHub (без README).
+2. Привяжите remote и запушьте:
+
+```powershell
+cd C:\Users\RuggedEX\Desktop\Cripto
+git remote add origin https://github.com/<ваш_логин>/<репо>.git
+git push -u origin main
+```
+
+3. Откройте вкладку **Actions** → **Build Android APK** → **Run workflow**
+   (или просто запуште — сработает триггер `push` по файлам `android/**`).
+4. После сборки скачайте артефакт **cipherapp-apk** (`*.apk`) из завершённого запуска.
 
 ## Быстрый запуск UI на Windows (без APK)
 
