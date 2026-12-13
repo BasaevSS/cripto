@@ -30,8 +30,11 @@ jobs:
           sudo apt-get install -y \
             build-essential libssl-dev libffi-dev python3-dev \
             autoconf automake libtool libltdl-dev \
+            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+            libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev \
             zlib1g-dev libncurses5-dev libncursesw5-dev libsqlite3-dev \
-            libgdbm-dev libjpeg-dev curl zip unzip git
+            libgdbm-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            libjpeg-dev curl zip unzip git
           echo "autoconf: $(autoconf --version | head -1)"
           echo "libltdl.m4: $(grep -l LT_SYS_SYMBOL_USCORE /usr/share/aclocal/libltdl.m4 2>/dev/null || echo MISSING)"
 
@@ -57,11 +60,6 @@ jobs:
         working-directory: android
         run: |
           set -o pipefail
-          # Host SDL2/glib/freetype headers under /usr/include must NOT leak
-          # into the NDK cross-build (host sdl2-config breaks clang: sys/cdefs.h).
-          unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH || true
-          export PKG_CONFIG_LIBDIR=""
-          export PKG_CONFIG_PATH=""
           buildozer -v android debug 2>&1 | tee buildozer.log
 
       - name: Upload build log on failure
