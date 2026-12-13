@@ -16,3 +16,5 @@ android/*.apk
 # Прочее
 default_table.json
 main_desktop_backup.py
+_tmp/
+ci-log/
