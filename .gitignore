@@ -1,0 +1,18 @@
+# Python / сборки
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec
+!android/buildozer.spec
+
+# Buildozer / Android
+.android/
+android/.buildozer/
+android/bin/
+android/*.apk
+
+# Прочее
+default_table.json
+main_desktop_backup.py
